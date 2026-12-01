@@ -2,7 +2,7 @@
 include::partial$_attributes.adoc[]
 :imagesdir: ../assets/images
 
-*Presenter note*: This is Section 3 (Intelligent Applications). The Parasol application is running with a keyword-based email routing system that sends ambiguous emails to "Review Required" for manual triage. A new developer ({dev2_user}) is tasked with replacing this with LLM-powered classification. They log in to Developer Hub, create a new development environment using the "Parasol Insurance Secured Development" template with branch name `llm-routing`, pull in the LLM classification code from a prepared branch, and push it through the pipeline. The result is intelligent email routing with no more manual review. Target duration: 15 minutes across 3 parts.
+*Presenter note*: This is Section 3 (Intelligent Applications). The Parasol application is running with a keyword-based email routing system that sends ambiguous emails to "Review Required" for manual triage. A new developer ({dev2_user}) is tasked with replacing this with LLM-powered classification. They log in to Developer Hub, create a new development environment using the "Onboarding features on Parasol Insurance application" template with branch name `llm-routing`, pull in the LLM classification code from a prepared branch, and push it through the pipeline. The result is intelligent email routing with no more manual review. Target duration: 15 minutes across 3 parts.
 
 [NOTE]
 ====
@@ -81,7 +81,7 @@ A: "Model governance is handled by the data science and platform teams. The appl
 
 === Know
 
-_Another developer (`{dev2_user}`) is tasked with improving the email routing. They log in to Developer Hub and use the "Parasol Insurance Secured Development" template to create a new development environment with branch name `llm-routing`. The pre-approved Kafka broker and LLM configuration is already available as environment variables (configured by the platform engineer through external secrets, as shown in Module 5). The developer pulls in the LLM classification code from a prepared branch, reviews the changes, and pushes through the pipeline._
+_Another developer (`{dev2_user}`) is tasked with improving the email routing. They log in to Developer Hub and use the "Onboarding features on Parasol Insurance application" template to create a new development environment with branch name `llm-routing`. The pre-approved Kafka broker and LLM configuration is already available as environment variables (configured by the platform engineer through external secrets, as shown in Module 5). The developer pulls in the LLM classification code from a prepared branch, reviews the changes, and pushes through the pipeline._
 
 [NOTE]
 ====
@@ -113,13 +113,13 @@ The platform engineer has already configured the LLM endpoint and Kafka credenti
 +
 TIP: Using a separate browser avoids session conflicts with the `{dev_user}` session from earlier modules.
 
-. Click the **+** (plus) button at the top of the page to access software templates, then select **Parasol Insurance Secured Development**.
+. Click the **+** (plus) button at the top of the page to access software templates, then select **Onboarding features on Parasol Insurance application**.
 
 . Fill in the branch name as `llm-routing` and click **Create**:
 * Wait for the provisioning to complete
 * "This is the same self-service workflow from Module 4. A new developer, a new branch, a fully provisioned environment in seconds."
 
-. Click **Open In Catalog**, then click the **DevSpaces link** to open a workspace for the `llm-routing` branch:
+. Click **Open In Catalog**, then click the *Open in DevSpaces* link to open a workspace for the `llm-routing` branch:
 * Show the workspace loading on the correct branch
 
 . Open a new **Terminal** in DevSpaces and pull in the LLM classification code from the prepared branch:
@@ -176,7 +176,7 @@ image::devspaces-application-properties.png[DevSpaces IDE showing application.pr
 * In **DevSpaces**, use the **Source Control** view in the left sidebar
 * Click the **Source Control** icon (branch icon) in the activity bar
 * The new files appears under "Changes"
-* Enter a commit message: `Add claims statistics API endpoint`
+* Enter a commit message: `Add LLM-powered email triage`
 * Click the dropdown arrow next to the **Commit** button and select **Commit & Push**
 * Click **Yes** when prompted about unstaged changes. This will add all changed files to your commit.
 * "That is all the developer does. A commit and push from the IDE. The platform takes it from here."

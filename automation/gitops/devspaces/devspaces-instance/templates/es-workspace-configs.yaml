@@ -1,7 +1,8 @@
+---
 apiVersion: external-secrets.io/v1beta1
 kind: ExternalSecret
 metadata:
-  name: roo-config
+  name: zoo-config
   namespace: {{ include "devspaces-instance.namespace" . }}
   annotations:
     {{- include "devspaces-instance.argocd-syncwave" . | nindent 4 }}
@@ -11,7 +12,7 @@ spec:
     name: vault-secret-store
     kind: ClusterSecretStore
   target:
-    name: roo-config
+    name: zoo-config
     creationPolicy: Owner
     template:
       metadata:
@@ -20,36 +21,36 @@ spec:
           app.kubernetes.io/component: workspaces-config
         annotations:
           controller.devfile.io/mount-as: subpath
-          controller.devfile.io/mount-path: /home/user/.roo-config
+          controller.devfile.io/mount-path: /home/user/.zoo-code
       data:
-        roo-code-settings.json: |
+        zoo-code-settings.json: |
           {
             "providerProfiles": {
-              "currentApiConfigName": "default",
+              "currentApiConfigName": "qwen3-235b-a22b",
               "apiConfigs": {
-                "default": {
+                "qwen3-235b-a22b": {
                   "openAiBaseUrl": "{{ printf "{{ .base_url }}" }}",
                   "openAiApiKey": "{{ printf "{{ .api_key }}" }}",
-                  "openAiModelId": "qwen3-235b",
+                  "openAiModelId": "qwen3-235b-a22b",
                   "openAiCustomModelInfo": {
                     "maxTokens": -1,
                     "contextWindow": 262144,
                     "supportsImages": false,
-                    "supportsPromptCache": true,
+                    "supportsPromptCache": false,
                     "inputPrice": 0,
                     "outputPrice": 0
                   },
                   "openAiHeaders": {},
                   "apiProvider": "openai",
-                  "id": "default"
+                  "id": "qwen3-235b-a22b"
                 }
               },
               "modeApiConfigs": {
-                "architect": "default",
-                "code": "default",
-                "ask": "default",
-                "debug": "default",
-                "orchestrator": "default"
+                "architect": "qwen3-235b-a22b",
+                "code": "qwen3-235b-a22b",
+                "ask": "qwen3-235b-a22b",
+                "debug": "qwen3-235b-a22b",
+                "orchestrator": "qwen3-235b-a22b"
               },
               "migrations": {
                 "rateLimitSecondsMigrated": true,
@@ -84,25 +85,13 @@ spec:
               "checkpointTimeout": 15,
               "maxOpenTabsContext": 20,
               "maxWorkspaceFiles": 200,
-              "showRooIgnoredFiles": false,
+              "showZooIgnoredFiles": false,
               "terminalShellIntegrationDisabled": true,
               "terminalZshClearEolMark": true,
               "mcpEnabled": true,
               "mode": "code",
               "telemetrySetting": "unset",
               "language": "en"
-            }
-          }
-        mcp_settings.json: |
-          {
-            "mcpServers": {
-              "backstage-developer-hub-mcp": {
-                "type": "streamable-http",
-                "url": "{{ .Values.rhdh.url }}/api/mcp-actions/v1",
-                "headers": {
-                  "Authorization": {{ printf "\"Bearer {{ .mcp_secret }}\"" }}
-                }
-              }
             }
           }
   data:
@@ -114,10 +103,6 @@ spec:
       remoteRef:
         key: secrets/litellm/credentials
         property: base_url
-    - secretKey: mcp_secret
-      remoteRef:
-        key: secrets/rhdh/mcp-secret
-        property: value
 ---
 apiVersion: external-secrets.io/v1beta1
 kind: ExternalSecret
@@ -221,7 +206,7 @@ spec:
         # See: https://docs.vllm.ai/en/stable/serving/integrations/claude_code/
         ANTHROPIC_BASE_URL: {{ printf "\"{{ .base_url | trimSuffix `/v1` }}\"" }}
         ANTHROPIC_API_KEY: "{{ printf "{{ .api_key }}" }}"
-        ANTHROPIC_MODEL: "qwen3-235b"
+        ANTHROPIC_MODEL: "qwen3-235b-a22b"
         DEV_KAFKA_PASSWORD: "{{ printf "{{ .kafka_password }}" }}"
   data:
     - secretKey: api_key

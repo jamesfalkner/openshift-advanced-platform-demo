@@ -34,3 +34,10 @@ spec:
         minReplicas: 2
         replicas: 3
     scannerComponent: Enabled
+  scannerV4:
+    matcher:
+      resources:
+        limits:
+          memory: 5Gi
+        requests:
+          memory: 1536Mi
