@@ -158,7 +158,7 @@
             content: !unsafe |
               import os, sys, json, ssl, time, urllib.request, urllib.parse
               gl = os.environ['GL_HOST']; glt = os.environ['GL_TOKEN']
-              api = os.environ['API_URL']; ktok = os.environ['K8S_TOKEN']; ns = os.environ['NS']
+              api = os.environ['API_URL'].rstrip('/'); ktok = os.environ['K8S_TOKEN']; ns = os.environ['NS']
               ctx = ssl.create_default_context(); ctx.check_hostname = False; ctx.verify_mode = ssl.CERT_NONE
               def tag_push(tag):
                   data = urllib.parse.urlencode({'tag_name': tag, 'ref': 'main'}).encode()
@@ -171,7 +171,11 @@
                   r = urllib.request.Request(
                       '%s/apis/tekton.dev/v1/namespaces/%s/pipelineruns?labelSelector=%s' % (api, ns, sel),
                       headers={'Authorization': 'Bearer ' + ktok})
-                  return json.loads(urllib.request.urlopen(r, context=ctx).read()).get('items', [])
+                  try:
+                      return json.loads(urllib.request.urlopen(r, context=ctx).read()).get('items', [])
+                  except Exception as e:
+                      sys.stderr.write('K8s API error: %s\nURL: %s\n' % (str(e), r.full_url))
+                      sys.exit(1)
               # Heartbeat: this loop can wait up to ~15 min per attempt with no
               # output. Printing a progress line each poll keeps the Showroom SSE
               # stream warm (idle connections get dropped by the router) and lets

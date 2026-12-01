@@ -24,6 +24,18 @@ spec:
             grpcPodConfig:
               {{- toYaml . | nindent 14 }}
             {{- end }}
+          {{- if .Values.secondaryCatalogSource.enabled }}
+          - name: {{ .Values.secondaryCatalogSource.name }}
+            image: {{ .Values.secondaryCatalogSource.image }}
+            tag: {{ .Values.secondaryCatalogSource.tag }}
+            namespace: {{ .Values.secondaryCatalogSource.namespace }}
+            displayName: {{ .Values.secondaryCatalogSource.displayName | quote }}
+            publisher: {{ .Values.secondaryCatalogSource.publisher | quote }}
+            {{- with .Values.secondaryCatalogSource.grpcPodConfig }}
+            grpcPodConfig:
+              {{- toYaml . | nindent 14 }}
+            {{- end }}
+          {{- end }}
   syncPolicy:
     automated:
       prune: true

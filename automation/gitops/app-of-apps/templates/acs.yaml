@@ -15,7 +15,11 @@ spec:
       valuesObject:
         acs-operator:
           subscription:
+            {{- if .Values.secondaryCatalogSource.enabled }}
+            source: {{ .Values.secondaryCatalogSource.name }}
+            {{- else }}
             source: {{ include "app-of-apps.operatorSource" . }}
+            {{- end }}
         acs-instance:
           clusterName: {{ .Values.acs.clusterName }}
           adminPassword: {{ .Values.acs.adminPassword }}
